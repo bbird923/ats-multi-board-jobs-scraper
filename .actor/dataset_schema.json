@@ -1,0 +1,112 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "company": {
+            "type": "string",
+            "description": "Company display name."
+        },
+        "atsPlatform": {
+            "type": "string",
+            "description": "ATS provider name: greenhouse, lever, ashby, smartrecruiters, or workable."
+        },
+        "jobId": {
+            "type": "string",
+            "description": "Native job identifier on the ATS platform."
+        },
+        "title": {
+            "type": "string",
+            "description": "Job title."
+        },
+        "department": {
+            "type": "string",
+            "description": "Department or team name."
+        },
+        "location": {
+            "type": "string",
+            "description": "Job location text."
+        },
+        "isRemote": {
+            "type": "boolean",
+            "description": "Whether the role is remote."
+        },
+        "employmentType": {
+            "type": "string",
+            "description": "Normalized employment type such as Full-time, Part-time, Contract, or Internship."
+        },
+        "postedAt": {
+            "type": "string",
+            "description": "Publication or update timestamp in ISO-8601 format when provided by the ATS."
+        },
+        "applyUrl": {
+            "type": "string",
+            "description": "Direct URL to view or apply for the role."
+        },
+        "descriptionSnippet": {
+            "type": "string",
+            "description": "Clean plain-text excerpt of the job description with HTML stripped."
+        },
+        "description": {
+            "type": "string",
+            "description": "Full plain-text job description when includeFullDescription is enabled."
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Jobs Overview",
+            "transformation": {
+                "fields": [
+                    "company",
+                    "atsPlatform",
+                    "title",
+                    "department",
+                    "location",
+                    "isRemote",
+                    "employmentType",
+                    "postedAt",
+                    "applyUrl"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "company": {
+                        "label": "Company",
+                        "format": "text"
+                    },
+                    "atsPlatform": {
+                        "label": "ATS",
+                        "format": "text"
+                    },
+                    "title": {
+                        "label": "Title",
+                        "format": "text"
+                    },
+                    "department": {
+                        "label": "Department",
+                        "format": "text"
+                    },
+                    "location": {
+                        "label": "Location",
+                        "format": "text"
+                    },
+                    "isRemote": {
+                        "label": "Remote",
+                        "format": "boolean"
+                    },
+                    "employmentType": {
+                        "label": "Type",
+                        "format": "text"
+                    },
+                    "postedAt": {
+                        "label": "Posted At",
+                        "format": "text"
+                    },
+                    "applyUrl": {
+                        "label": "Apply URL",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}

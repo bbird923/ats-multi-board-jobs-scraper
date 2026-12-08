@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "ats-multi-board-jobs-scraper",
+    "title": "ATS Multi-Board Jobs Scraper (Greenhouse, Lever, Ashby, SmartRecruiters, Workable)",
+    "description": "Fast, zero-browser job scraper querying official public JSON APIs across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable. Scrape custom company boards or search the built-in directory of 100+ active tech, AI, and SaaS companies with keyword, location, and remote filtering.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

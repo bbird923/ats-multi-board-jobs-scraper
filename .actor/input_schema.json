@@ -1,0 +1,133 @@
+{
+    "title": "ATS Multi-Board Jobs Scraper Input",
+    "description": "Configure target company job boards or search the built-in directory of 100+ verified tech, AI, and SaaS companies across Greenhouse, Lever, Ashby, SmartRecruiters, and Workable.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "companies": {
+            "title": "Target Companies or Board URLs",
+            "type": "array",
+            "description": "Optional list of company ATS board URLs (e.g. https://boards.greenhouse.io/stripe, https://jobs.ashbyhq.com/openai) or platform:slug identifiers (e.g. greenhouse:stripe, ashby:linear, lever:spotify). Leave empty to automatically scan the built-in curated directory.",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            },
+            "prefill": [
+                "greenhouse:stripe",
+                "ashby:linear",
+                "lever:spotify"
+            ],
+            "default": []
+        },
+        "useBuiltInDirectory": {
+            "title": "Use Built-In 100+ Tech Company Directory",
+            "type": "boolean",
+            "description": "When enabled (or automatically when Target Companies is empty), scans the built-in curated directory of 100+ verified tech, AI, SaaS, fintech, and devtools companies.",
+            "default": false
+        },
+        "directoryCategories": {
+            "title": "Directory Categories",
+            "type": "array",
+            "description": "Filter the built-in company directory by industry category. Leave empty to include all categories.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "ai",
+                    "saas",
+                    "fintech",
+                    "devtools",
+                    "data",
+                    "security",
+                    "infrastructure",
+                    "consumer",
+                    "enterprise"
+                ]
+            },
+            "default": []
+        },
+        "atsPlatforms": {
+            "title": "ATS Platforms",
+            "type": "array",
+            "description": "Restrict scraping to specific ATS platforms. Leave empty to include all 5 supported platforms.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "greenhouse",
+                    "lever",
+                    "ashby",
+                    "smartrecruiters",
+                    "workable"
+                ]
+            },
+            "default": [
+                "greenhouse",
+                "lever",
+                "ashby",
+                "smartrecruiters",
+                "workable"
+            ]
+        },
+        "keywords": {
+            "title": "Keywords",
+            "type": "array",
+            "description": "Match jobs containing any of these keywords in the title, department, or description (case-insensitive). Leave empty to return all open roles.",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            },
+            "default": []
+        },
+        "matchAllKeywords": {
+            "title": "Match All Keywords",
+            "type": "boolean",
+            "description": "If enabled, a job must match every keyword in Keywords instead of any single keyword.",
+            "default": false
+        },
+        "locationFilter": {
+            "title": "Location Filter",
+            "type": "string",
+            "description": "Case-insensitive substring filter applied to job location (e.g. 'San Francisco', 'London', 'Europe', 'Remote').",
+            "editor": "textfield",
+            "default": ""
+        },
+        "remoteOnly": {
+            "title": "Remote Only",
+            "type": "boolean",
+            "description": "Return only jobs flagged as remote by the ATS or containing remote indicators in their location or title.",
+            "default": false
+        },
+        "includeFullDescription": {
+            "title": "Include Full Description",
+            "type": "boolean",
+            "description": "Include the complete plain-text job description in the 'description' field in addition to 'descriptionSnippet'.",
+            "default": false
+        },
+        "maxJobs": {
+            "title": "Max Jobs",
+            "type": "integer",
+            "description": "Maximum number of matching jobs to push to the dataset and charge for. Strictly enforced to keep costs predictable.",
+            "minimum": 1,
+            "maximum": 10000,
+            "prefill": 20,
+            "default": 50
+        },
+        "maxJobsPerCompany": {
+            "title": "Max Jobs Per Company",
+            "type": "integer",
+            "description": "Optional cap on matching jobs collected from any single company board so one large employer does not consume the entire budget. Set to 0 for no per-company cap.",
+            "minimum": 0,
+            "maximum": 5000,
+            "default": 0
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrency",
+            "type": "integer",
+            "description": "Maximum number of ATS board API requests executed concurrently.",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10
+        }
+    }
+}
