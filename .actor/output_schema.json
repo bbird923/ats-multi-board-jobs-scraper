@@ -1,0 +1,18 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "ATS Multi-Board Jobs Scraper Output",
+    "description": "Normalized live job postings scraped from Greenhouse, Lever, Ashby, SmartRecruiters, and Workable official public APIs.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Scraped ATS Jobs Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary Metrics",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}
